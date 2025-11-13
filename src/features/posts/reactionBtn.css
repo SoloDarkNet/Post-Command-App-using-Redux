@@ -1,0 +1,18 @@
+.reactionButton {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  background-color: transparent !important;
+  border: none;
+}
+
+.reactionBtn {
+  cursor: pointer;
+  border: none;
+  background-color: transparent !important;
+  font-size: 12px;
+}
+
+.spanColor {
+  color: rgb(12, 75, 248);
+}

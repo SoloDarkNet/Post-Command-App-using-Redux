@@ -1,0 +1,28 @@
+h2 {
+  color: rgb(115, 115, 248);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+article {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  background-color: #c6aaaa;
+  height: 110px;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+article h3 {
+  margin-top: 0;
+  color: #333;
+}
+.postContainer {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}

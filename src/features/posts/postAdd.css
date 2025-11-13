@@ -1,0 +1,61 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 100px;
+  padding: 5px;
+  background-color: rgb(115, 115, 248);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: center;
+}
+button:hover {
+  background-color: rgb(95, 95, 228);
+}
+.save-post-button {
+  text-align: center;
+}
+
+.optionName {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+label {
+  margin-right: 100px;
+  font-size: 15px;
+  color: rgb(25, 100, 106);
+  font-family: "Roboto", sans-serif;
+}
+
+input {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 200px;
+}
+
+select {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+textarea {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 200px;
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.save-post-button {
+  margin-bottom: 10px;
+}
