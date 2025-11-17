@@ -1,37 +1,54 @@
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectAllPosts,
+  getPostsStatus,
+  getPostError,
+  fetchPosts,
+} from "./postSlices";
+
+import PostExcerpts from "./postExcerpts";
 import PostAdd from "./postAdd";
-import PostAuthor from "./postAuthor";
-import "./postLists.css";
-import PostTimeAgo from "./postTimeAgo";
-import ReactionButton from "./reactionButton";
 
 const PostLists = () => {
-  const posts = useSelector((state) => state.posts);
+  const posts = useSelector(selectAllPosts);
+  const postStatus = useSelector(getPostsStatus);
+  const postError = useSelector(getPostError);
+  const dispatch = useDispatch();
 
-  const orderedPosts = posts
-    .slice()
-    .sort((a, b) => b.date.localeCompare(a.date));
+  useEffect(() => {
+    if (postStatus === "idle") {
+      dispatch(fetchPosts());
+    }
+  }, [postStatus, dispatch]);
+
+  let content;
+
+  if (postStatus === "loading") {
+    content = <p>Loading...</p>;
+  } else if (postStatus === "fulfilled") {
+    const orderedPosts = posts
+      .slice()
+      .sort((a, b) => b.date.localeCompare(a.date));
+    content = orderedPosts.map((post) => (
+      <PostExcerpts key={post.id} post={post} />
+    ));
+  } else if (postStatus === "failed") {
+    content = <div>{postError}</div>;
+  }
+  console.log("Post status:", postStatus);
 
   return (
-    <main>
+    <>
       <section>
-        <h2>Posts</h2>
-        <div className="postContainer">
+        <div className="flex">
+          <h4 className="new-posts">Add new Post</h4>
           <PostAdd />
-          {orderedPosts.map((post) => (
-            <article key={post.id}>
-              <h3>{post.title}</h3>
-              <p>{post.content}</p>
-              <p>
-                <PostAuthor userId={post.userId} />
-              </p>
-              <PostTimeAgo timeStamp={post.date} />
-              <ReactionButton post={post} />
-            </article>
-          ))}
+          <h4 className="previous-posts">Previous Posts</h4>
+          {content}
         </div>
       </section>
-    </main>
+    </>
   );
 };
 

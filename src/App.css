@@ -1,9 +1,5 @@
-.App {
-  text-align: center;
-  background-color: rgb(235, 239, 239);
-  height: 100vh;
-}
 .App h1 {
   color: rgb(25, 100, 106);
   margin-top: 20px;
+  text-align: center;
 }

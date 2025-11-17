@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { postAdded } from "./postSlices";
-import { nanoid } from "@reduxjs/toolkit";
+import { addNewPost } from "./postSlices";
+
 import { useDispatch, useSelector } from "react-redux";
-import { selectAllUsers } from "../Users/userSlice";
+import { getAllUsers } from "../Users/userSlice";
 import "./postAdd.css";
 
 const PostAdd = () => {
@@ -12,22 +12,43 @@ const PostAdd = () => {
   const onContentChanged = (e) => setContent(e.target.value);
   const dispatch = useDispatch();
   const [userId, setUserId] = useState("");
-  const users = useSelector(selectAllUsers);
+  const users = useSelector(getAllUsers);
+  const [addRequestStatus, setAddRequestStatus] = useState("idle");
+
+  // const OnSavePost = () => {
+  //   if (title && content) {
+  //     dispatch(
+  //       postAdded({
+  //         id: nanoid(),
+  //         title,
+  //         content,
+  //         userId,
+  //         date: new Date().toISOString(),
+  //       })
+  //     );
+  //     setTitle("");
+  //     setContent("");
+  //     console.log(users);
+  //   }
+  // };
+
+  const canSave =
+    [title, content, userId].every(Boolean) && addRequestStatus === "idle";
 
   const OnSavePost = () => {
-    if (title && content) {
-      dispatch(
-        postAdded({
-          id: nanoid(),
-          title,
-          content,
-          userId,
-          date: new Date().toISOString(),
-        })
-      );
-      setTitle("");
-      setContent("");
-      console.log(users);
+    if (canSave) {
+      try {
+        setAddRequestStatus("pending");
+        dispatch(addNewPost({ title, body: content, userId })).unwrap();
+
+        setTitle("");
+        setContent("");
+        setUserId("");
+      } catch (err) {
+        console.log("Failed to save the post", err);
+      } finally {
+        setAddRequestStatus("idle");
+      }
     }
   };
 
@@ -39,12 +60,11 @@ const PostAdd = () => {
     </option>
   ));
 
-  const canSave = Boolean(title) && Boolean(content) && Boolean(userId);
-  console.log(canSave);
+  // const canSave = Boolean(title) && Boolean(content) && Boolean(userId);
+  // console.log(canSave);
 
   return (
-    <form>
-      <h4>Add a New Post</h4>
+    <form className="form-cdnr">
       <label htmlFor="title">Post Title:</label>
       <input
         type="text"
@@ -54,7 +74,9 @@ const PostAdd = () => {
         onChange={onTitleChanged}
         placeholder=" Title..."
       />
-      <label htmlFor="author">Author:</label>
+      <label htmlFor="author" className="label-a">
+        Author:
+      </label>
       <select id="author" value={userId} onChange={changeAuthorName}>
         {usersOptions}
       </select>

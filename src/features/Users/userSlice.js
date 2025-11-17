@@ -1,25 +1,27 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import axios from "axios";
 
-const initialState = [
-  {
-    id: "1",
-    name: "Solomon",
-  },
-  {
-    id: "2",
-    name: "Abraham",
-  },
-  {
-    id: "3",
-    name: "David",
-  },
-];
+const initialState = [];
 
-const userSlice = createSlice({
+const users_url = "https://jsonplaceholder.typicode.com/users";
+
+export const fetchUsers = createAsyncThunk("users/fetchedUsers", async () => {
+  const response = await axios.get(users_url);
+
+  return response.data;
+});
+
+export const usersSlice = createSlice({
   name: "users",
   initialState,
   reducers: {},
+  extraReducers(builder) {
+    builder.addCase(fetchUsers.fulfilled, (state, action) => {
+      return action.payload;
+    });
+  },
 });
 
-export const selectAllUsers = (state) => state.users;
-export default userSlice.reducer;
+export const getAllUsers = (state) => state.users;
+
+export default usersSlice.reducer;
